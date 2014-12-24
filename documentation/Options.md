@@ -1,5 +1,7 @@
 Previous: [[Usage]] | Next: [[Styling]]
 
+------
+
 Currently there are five customizable options that can all be set on the queue component. You can see the options with their default values below:
 
 ```hbs
@@ -143,5 +145,6 @@ name     | customShowMethod
 type     | Function
 default  | null
 
+------
 
 Previous: [[Usage]] | Next: [[Styling]]

@@ -1,5 +1,6 @@
 Previous: [[Options]]
 
+------
 
 ## Contents
 - [Introduction](#introduction)
@@ -16,7 +17,7 @@ It goes without saying that you should probably be using SASS (or LESS).
 
 The general format for classes:
 
-```sass
+```scss
 .classPrefix_thing-modifier // Modifier is based on the current message type
 ```
 
@@ -32,13 +33,13 @@ Notify is made up of two components, each with their own selectors you can hook 
 
 By default, the notify queue will have the following class:
 
-```sass
+```scss
 .notify
 ```
 
 When you push a message to the queue, the type of the current message will be appended to the queue's class as a modifier. For example:
 
-```sass
+```scss
 // this.notify('success', 'Congratulations!');
 .notify-success
 
@@ -75,13 +76,13 @@ Each message is a definition list (`<dl>`) containing the message type (`<dt>`) 
 
 By default, each message will have the following class structure:
 
-```sass
+```scss
 .notify_message-type
 ```
 
 For example:
 
-```sass
+```scss
 // this.notify('success', 'Congratulations!');
 .notify_message-success
 
@@ -102,7 +103,7 @@ The type element is a definition term `<dt>` that contains the message type (usu
 
 The type element has a **static** class (aka it doesn't change based on the current message type):
 
-```sass
+```scss
 .notify_type
 ```
 
@@ -118,7 +119,7 @@ The content element is a definition `<dd>` that contains the message content.
 
 The content element has a **static** class (aka it doesn't change based on the current message):
 
-```sass
+```scss
 .notify_content
 ```
 
@@ -128,7 +129,7 @@ The content element has a **static** class (aka it doesn't change based on the c
 
 You can use the following mixin to select all classes beginning with a modifier.
 
-```sass
+```scss
 // styles/mixins.scss
 @mixin mod($class_begins_with) {
   *[class*="#{$class_begins_with}-"] {
@@ -139,7 +140,7 @@ You can use the following mixin to select all classes beginning with a modifier.
 
 Then you'll use the mixin in your stylesheets to extend the base class and, after that, add styling for each individual modifier. For example, if you want to change the background color of each message you'd do something like this:
 
-```sass
+```scss
 .notify_message {
   width: 100%;
   background-color: white; // Default
@@ -165,7 +166,7 @@ Note that `success` and `error` are *modifiers* on the `.notify_message` base cl
 
 Given the above information, your SASS will look something like:
 
-```sass
+```scss
 .notify-type {
   .notify_message-type {
     .notify_type { // Static class
@@ -180,5 +181,7 @@ Given the above information, your SASS will look something like:
   }
 }
 ```
+
+------
 
 Previous: [[Options]]

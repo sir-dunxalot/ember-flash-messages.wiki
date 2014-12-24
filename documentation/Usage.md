@@ -1,5 +1,7 @@
 Previous: [[Installation]] | Next: [[Options]]
 
+------
+
 Usage is very easy. Simply add the notify component to your application template and you're able to start showing notifications to the user!
 
 - [Templates](#templates)
@@ -79,7 +81,7 @@ export default Em.ObjectController.extend({
 });
 ```
 
-For information on how to change the default message duration, please see the [[Notify options|Options].
+For information on how to change the default message duration, please see the [[Notify options|Options]].
 
 
 ## Static messages
@@ -97,5 +99,7 @@ Message not displayed via the `notify()` method will *not* be timed. The `{{noti
   {{notify-message type='error' content=loginError}}
 {{/if}}
 ```
+
+------
 
 Previous: [[Installation]] | Next: [[Options]]

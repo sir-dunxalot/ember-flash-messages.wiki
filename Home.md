@@ -1,4 +1,4 @@
-Here you will find documentation for Notify (`em-notify`), a customizable, lightweight ember addon for displaying flash messages to users.
+Here you will find documentation for Notify (`em-notify`), a customizable, lightweight Ember.js addon for displaying flash messages to users.
 
 ## Documentation
 
