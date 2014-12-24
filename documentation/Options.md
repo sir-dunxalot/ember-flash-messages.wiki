@@ -1,8 +1,6 @@
-# Options
+Previous: [[Usage]]
 
-Previous: [[< Usage]]
-
-Currently there are five customizable options, which can all be set on the queue component. You can see the options with their default values below:
+Currently there are five customizable options that can all be set on the queue component. You can see the options with their default values below:
 
 ```hbs
 {{#notify-queue
@@ -14,11 +12,9 @@ Currently there are five customizable options, which can all be set on the queue
 }}
 ```
 
-## Contents
-
-- [animationLibrary]()
-- [classPrefix]()
-- [interval]()
+- [animationLibrary](#animationLibrary)
+- [classPrefix](#classprefix)
+- [interval](#interval)
 - [customHideMethod]()
 - [customShowMethod]()
 
@@ -147,4 +143,5 @@ name     | customShowMethod
 type     | Function
 default  | null
 
-Previous: [[< Usage]]
+
+Previous: [[Usage]]

@@ -1,10 +1,7 @@
-Installation
-------
-
-One line installation via NPM:
+via NPM:
 
 ```
 npm install --save-dev em-notify
 ```
 
-Next: [[Usage >]]
+Next: [[Usage]]
