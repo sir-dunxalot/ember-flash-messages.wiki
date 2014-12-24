@@ -2,9 +2,9 @@ Previous: [[Installation]] | Next: [[Options]]
 
 Usage is very easy. Simply add the notify component to your application template and you're able to start showing notifications to the user!
 
-- [Templates]()
-- [Displaying a message]()
-- [Static messages]()
+- [Templates](#templates)
+- [Displaying a message](#displaying-a-message)
+- [Static messages](#static-messages)
 
 ## Templates
 

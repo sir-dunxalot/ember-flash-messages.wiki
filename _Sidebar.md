@@ -1,6 +1,7 @@
 - [[Home]]
 - [[Demo]]
-- [[Documentation]]
+- [[Documentation|Home]]
   - [[Installation]]
   - [[Usage]]
   - [[Options]]
+  - [[Styling]]

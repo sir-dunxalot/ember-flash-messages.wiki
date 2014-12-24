@@ -1,4 +1,4 @@
-Previous: [[Usage]]
+Previous: [[Usage]] | Next: [[Styling]]
 
 Currently there are five customizable options that can all be set on the queue component. You can see the options with their default values below:
 
@@ -12,11 +12,11 @@ Currently there are five customizable options that can all be set on the queue c
 }}
 ```
 
-- [animationLibrary](#animationLibrary)
+- [animationLibrary](#animationlibrary)
 - [classPrefix](#classprefix)
 - [interval](#interval)
-- [customHideMethod]()
-- [customShowMethod]()
+- [customShowMethod](#customShowMethod)
+- [customHideMethod](#customHideMethod)
 
 
 ## `animationLibrary`
@@ -144,4 +144,4 @@ type     | Function
 default  | null
 
 
-Previous: [[Usage]]
+Previous: [[Usage]] | Next: [[Styling]]
