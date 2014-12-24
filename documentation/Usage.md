@@ -2,7 +2,7 @@ Previous: [[Installation]] | Next: [[Options]]
 
 ------
 
-Usage is very easy. Simply add the notify component to your application template and you're able to start showing notifications to the user!
+Usage is very easy. Simply add the `{{message-queue}}` component to your application template and you're able to start showing notifications to the user!
 
 - [Templates](#templates)
 - [Displaying a message](#displaying-a-message)
@@ -10,34 +10,34 @@ Usage is very easy. Simply add the notify component to your application template
 
 ## Templates
 
-Add the notify component to your application template:
+Add the message queue component to your application template:
 
 ```hbs
 {{!--templates/application.hbs--}}
-{{notify-queue}}
+{{message-queue}}
 ```
 
 In fact, you can add the queue to any template(s) you like. For example:
 
 ```hbs
 {{!--templates/example.hbs--}}
-{{notify}}
+{{message-queue}}
 ```
 
-If you place `{{notify-queue}}` in route-specific templates the transitions will be seamless. In other words, messages will continue to show through transitions regardless of which template you put the component in.
+If you place `{{message-queue}}` in route-specific templates the transitions will be seamless. In other words, messages will continue to show through transitions regardless of which template you put the component in.
 
 
 ## Displaying a message
 
-To display a message you must send it to the notify queue. You can easily do this from any route, controller, or view using the following method:
+To display a message you must send it to the message queue. You can easily do this from any route, controller, or view using the following method:
 
 ```
-this.notify(type, content [, duration]);
+this.flashMessage(type, content [, duration]);
 ```
 
 `message` and `content` are required. Both should be strings. `duation` is an optional, third argument specifying how long the message should be shown for.
 
-If there are no messages in the queue, notify will automatically display your message. If there are one or more messages already in the queue, Notify will display each method in turn - first in, first out.
+If there are no messages in the queue, the queue will automatically display your message. If there are one or more messages already in the queue, the queue will display each method in turn - first in, first out.
 
 Here is an example use case:
 
@@ -56,7 +56,7 @@ export default Em.ObjectController.extend({
   }
 
   formSubmitted: function() {
-    this.notify('success', 'Congratulations! Your changes have been saved');
+    this.flashMessage('success', 'Congratulations! Your changes have been saved');
   }
 
 });
@@ -75,28 +75,28 @@ export default Em.ObjectController.extend({
   },
 
   formSubmitted: function() {
-    this.notify('success', 'Congratulations! Your changes have been saved', 1000);
+    this.flashMessage('success', 'Congratulations! Your changes have been saved', 1000);
   }
 
 });
 ```
 
-For information on how to change the default message duration, please see the [[Notify options|Options]].
+For information on how to change the default message duration, please see the [[options|Options]].
 
 
 ## Static messages
 
-Static messages can be added to your templates using a the `{{notiy-message}}` component. A static message is one render directly in your template - **not** via the `{{notify-queue}}` component - and must have arguments passed:
+Static messages can be added to your templates using a the `{{flash-message}}` component. A static message is one render directly in your template - **not** via the `{{message-queue}}` component - and must have arguments passed:
 
 ```hbs
-{{notify-message type='success' content='Congratulations! It worked'}}
+{{flash-message type='success' content='Congratulations! It worked'}}
 ```
 
-Message not displayed via the `notify()` method will *not* be timed. The `{{notify-message}}` component will display until you remove it manually. For example, you could use the message component in conjunction with an if statement:
+Message not displayed via the `flashMessage()` method will *not* be timed. The `{{flash-message}}` component will display until you remove it manually. For example, you could use the message component in conjunction with an if statement:
 
 ```hbs
 {{#if loginError}}
-  {{notify-message type='error' content=loginError}}
+  {{flash-message type='error' content=loginError}}
 {{/if}}
 ```
 

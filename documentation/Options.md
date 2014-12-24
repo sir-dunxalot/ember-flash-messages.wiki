@@ -5,9 +5,9 @@ Previous: [[Usage]] | Next: [[Styling]]
 Currently there are five customizable options that can all be set on the queue component. You can see the options with their default values below:
 
 ```hbs
-{{#notify-queue
+{{#message-queue
   animationLibrary='jQuery'
-  classPrefix='notify'
+  classPrefix='flash_messages'
   interval=3000
   customHideMethod=null // overrides animationLibrary
   customShowMethod=null // overrides animationLibrary
@@ -26,7 +26,7 @@ Currently there are five customizable options that can all be set on the queue c
 The name of the library you would like to use to animate hiding and showing of messages.
 
 ```
-{{notify-queue animationLibrary='jQuery'}}
+{{message-queue animationLibrary='jQuery'}}
 ```
 
 Currently supported values are `jQuery`, `velocity`, and `none`.
@@ -46,10 +46,10 @@ default  | 'jQuery'
 
 ## `classPrefix`
 
-The text to prefix all element classes with. The default value, `notify` result in markup with classes like `.notify`, `.notify-success`, `.notify_message`, `.notify_content`, etc.
+The text to prefix all element classes with. The default value, `flash` result in markup with classes like `.flash`, `.flash-success`, `.flash_message`, `.flash_content`, etc.
 
 ```
-{{notify-queue classPrefix='notify'}}
+{{message-queue classPrefix='flash'}}
 ```
 
 For example, if you set `classPrefix='alert'`, the element classes will look like `.alert`, `.alert-success`, etc.
@@ -60,7 +60,7 @@ Property | Value
 ---------|--------
 name     | classPrefix
 type     | String
-default  | 'notify'
+default  | 'flash'
 
 
 ## `interval`
@@ -68,22 +68,22 @@ default  | 'notify'
 The default length to show each message for.
 
 ```
-{{notify-queue interval=3000}}
+{{message-queue interval=3000}}
 ```
 
-This value will be overridden for individual messages if you pass a `duration` option with the call to `this.notify()`. For example:
+This value will be overridden for individual messages if you pass a `duration` option with the call to `this.flashMessage()`. For example:
 
 ```
 // In the view
-this.notify('success', 'Well done!', 5000);
+this.flashMessage('success', 'Well done!', 5000);
 ```
 
 ```
 // The application template
-{{notify-queue interval=200}}
+{{message-queue interval=200}}
 ```
 
-... In this example the message will show for 5000ms. The individual message always takes precedence over the default properties set on `{{{notify-queue}}`.
+... In this example the message will show for 5000ms. The individual message always takes precedence over the default properties set on `{{message-queue}}`.
 
 Property | Value
 ---------|--------
@@ -101,15 +101,15 @@ A method called when a message is supposed to be hidden. This method will be cal
 import Em from 'ember';
 
 export default Em.View.extend({
-  hideMessage: function(notifyQueueComponent) {
+  hideMessage: function(messageQueueComponent) {
     // Do something. For example:
-    notifyQueueComponent.$().fadeIn('fast');
+    messageQueueComponent.$().fadeIn('fast');
   }
 });
 ```
 
 ```
-{{notify-queue customHideMethod=view.hideMessage}}
+{{message-queue customHideMethod=view.hideMessage}}
 ```
 
 Property | Value
@@ -128,15 +128,15 @@ A method called when a message is supposed to be shown. This method will be call
 import Em from 'ember';
 
 export default Em.View.extend({
-  showMessage: function(notifyQueueComponent) {
+  showMessage: function(flashMessageComponent) {
     // Do something. For example:
-    notifyQueueComponent.$().fadeIn('fast');
+    flashMessageComponent.$().fadeIn('fast');
   }
 });
 ```
 
 ```
-{{notify-queue customShowMethod=view.showMessage}}
+{{message-queue customShowMethod=view.showMessage}}
 ```
 
 Property | Value
