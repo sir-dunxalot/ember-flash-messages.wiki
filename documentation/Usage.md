@@ -2,6 +2,8 @@ Previous: [[Installation]] | Next: [[Message Queue Component]]
 
 ------
 
+> Please ntoe: What follows is a walkthrough guide. You'll get a good understanding of the possibilities of this addon by reading through the short pages in order.
+
 Usage is very easy. Simply add the `{{message-queue}}` component to your application template and you're able to start showing notifications to the user!
 
 Let's dig in in more detail...
@@ -17,7 +19,7 @@ Let's dig in in more detail...
 Add the message queue component to your application template:
 
 ```hbs
-{{!--templates/application.hbs--}}
+{{!-- app/templates/application.hbs --}}
 
 {{message-queue}}
 ```
@@ -25,7 +27,7 @@ Add the message queue component to your application template:
 You can actually add the queue to any template(s) you like. For example,  a `post` route:
 
 ```hbs
-{{!--templates/post.hbs--}}
+{{!-- app/templates/post.hbs --}}
 
 {{message-queue}}
 ```
@@ -52,7 +54,7 @@ this.flashMessage(type, content);
 
 Other options can be passed to `flashMessage`. If you're passing more than `type` and `content` you must pass all options as an object. Here are the available options:
 
-```
+```js
 this.flashMessage({
   content: 'Here is a message', // String
   duration: 2000, // Number in milliseconds
@@ -62,7 +64,7 @@ this.flashMessage({
 
 `content` and `type` are always required. `duration` is an optional argument specifying how long the message should be shown for.
 
-The default duration is set on the component. See [[options|Options]] for more information about changing default options.
+The default duration is set on the component. See [[the queue component|Message Queue Component]] for more information about changing default options.
 
 If there are no messages in the queue, the queue will automatically display your message. If there are one or more messages already in the queue, the queue will display each method in turn - first in, first out.
 
@@ -73,7 +75,7 @@ Untimed messages will display indefinitely until the user clicks 'close' on the 
 
 You can display an untimed message by passing a duration of `0`.
 
-```
+```js
 this.flashMessage({
   content: 'Here is an untimed message', // String
   duration: 0, // Number in milliseconds
@@ -86,15 +88,19 @@ Like timed messages, untimed messages display in the `{{message-queue}}` compone
 
 ### Static messages
 
-Static messages can be added to your templates using a the `{{flash-message}}` component. A static message is one that renders directly in your template - **not** via the `{{message-queue}}` component - and must have arguments passed:
+Static messages can be added to your templates using a the `{{flash-message}}` component. A static message is one that renders directly in your template - **not** via the `{{message-queue}}` component or `flashMessage()` method. For example:
 
 ```hbs
+{{!-- app/templates/some-route.hbs --}}
+
 {{flash-message type='success' content='Congratulations! It worked'}}
 ```
 
 `type` and `content` are required options. Static messages have no durations. They remain visible until the user chooses to close them. Hoewever, you could use the message component in conjunction with an if statement:
 
 ```hbs
+{{!-- app/templates/some-route.hbs --}}
+
 {{#if loginError}}
   {{flash-message type='error' content=loginError}}
 {{/if}}
@@ -103,6 +109,8 @@ Static messages can be added to your templates using a the `{{flash-message}}` c
 Static messages can also be used as block components, which accept Handlebars content:
 
 ```hbs
+{{!-- app/templates/some-route.hbs --}}
+
 {{#flash-message type='error'}}
   {{#link-to 'index'}}Error! Click here to go home{{/link-to}}
 {{/flash-message}}

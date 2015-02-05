@@ -2,7 +2,7 @@ Previous: [[Message Queue Component]] | Next: [[Styling]]
 
 ------
 
-Most of the options customizable in the flash message component will be set through `flashMessage()`. However, you can also set them by reopening the flash message component - these values will become your defaults.
+Most of the options customizable in the flash message component will be set through `flashMessage()`. However, you can also set them by reopening the flash message component - these values will become your defaults. Some additional options are exposed to you in the `{{flash-message}}` component:
 
 - [Properties](#properties)
   - [Action](#class-name)
@@ -22,7 +22,7 @@ Most of the options customizable in the flash message component will be set thro
 For non-static messages, you will generally set `action`, `content`, `duration`, and `type` using the `flashMessage()` method. However, the aforementioned properties can also be set via the `message` property:
 
 ```hbs
-{{!-- templates/some-route.hbs --}}
+{{!-- app/templates/some-route.hbs --}}
 
 {{!-- Can set action, content, duration, and type --}}
 {{flash-message message=messageProperties}}
@@ -31,18 +31,18 @@ For non-static messages, you will generally set `action`, `content`, `duration`,
 
 ### Action
 
-Flash message components will always close when the user clicks them. However, you can also specify an action that will bubble up.
+Flash message components will always close when the user clicks them. However, you can also specify an action that will run and bubble up when a message is clicked.
 
 Pass an action name, as a string, as the `action` option:
 
 ```hbs
-{{!-- templates/some-route.hbs --}}
+{{!-- app/templates/some-route.hbs --}}
 
 {{flash-message action='saveChoice'}}
 ```
 
 ```js
-// controllers/some-route.js
+// app/controllers/some-route.js
 
 import Ember from 'ember';
 
@@ -58,10 +58,10 @@ export default Ember.Controller.extend({
 
 ### Class Name
 
-You can customize the base class name of each flash message by extending the `flash-message` component in your app tree:
+You can customize the base class name of each flash message by extending the `{{flash-message}}` component in your app tree:
 
 ```js
-// app-name/components/flash-message.js
+// app/components/flash-message.js
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
@@ -82,7 +82,7 @@ The type is automatically prepended to the class name. For example, a message wi
 To pass content to the flash message, pass a string as the `content` option:
 
 ```hbs
-{{!-- templates/some-route.hbs --}}
+{{!-- app/templates/some-route.hbs --}}
 
 {{flash-message content='Here is the message!'}}
 ```
@@ -90,7 +90,7 @@ To pass content to the flash message, pass a string as the `content` option:
 The `content` option accepts HTML:
 
 ```hbs
-{{!-- templates/some-route.hbs --}}
+{{!-- app/templates/some-route.hbs --}}
 
 {{flash-message content='Here is a <strong>bold message!</strong>'}}
 ```
@@ -98,7 +98,7 @@ The `content` option accepts HTML:
 If you prefer, you can use the flash message component as a block component. This also enables you to use Handlebars in your message:
 
 ```hbs
-{{!-- templates/some-route.hbs --}}
+{{!-- app/templates/some-route.hbs --}}
 
 {{#flash-message type='error'}}
   <div>
@@ -112,17 +112,17 @@ If you prefer, you can use the flash message component as a block component. Thi
 
 ### Icon Class Format
 
-The `{{flash-message}}` component has an `iconClass` property that makes it easy to add icon classes to your flash messages. The `iconClass` defaults to `icon-{{type}}` where `{{type}}` is replaced by the current message type (e.g. success, error, etc).
+The `{{flash-message}}` component has an `iconClass` property that makes it easy to standardize icons in your flash messages. The `iconClass` defaults to `icon-{{type}}` where `{{type}}` is replaced by the current message type (e.g. success, error, etc).
 
 You can customize the format of `iconClass` by overwriting the `iconClassFormat` property:
 
 ```js
-// app-name/components/flash-message.js
+// app/components/flash-message.js
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
 export default FlashMessageComponent.extend({
-  property: 'icon_font_for-{{type}}' // String
+  property: 'icon icon_font_for-{{type}}' // String
 });
 ```
 
@@ -132,7 +132,7 @@ export default FlashMessageComponent.extend({
 You can easily change the flash message's template by overwriting `app-name/templates/components/flash-message.hbs`:
 
 ```hbs
-// app-name/templates/components/flash-message.hbs
+{{!-- app/templates/components/flash-message.hbs --}}
 
 Your custom Handlebars here.
 ```
@@ -146,7 +146,7 @@ You can reference the [original template file here](https://github.com/sir-dunxa
 To set a type for the flash message, pass a string as the `type` option:
 
 ```hbs
-{{!-- templates/some-route.hbs --}}
+{{!-- app/templates/some-route.hbs --}}
 
 {{flash-message type='info'}}
 ```
@@ -161,12 +161,12 @@ The `{{flash-message}}` component has three methods for handling the hiding and 
 
 ### Set Visibility
 
-If you're adding custom functionality to the `{{flash-message}}` component you **do not** want to call the `hide()` and `show()` method directly. Instead, you want to call `setVisibility`.
+If you're adding custom functionality to the `{{flash-message}}` component you **do not** want to call the `hide()` and `show()` method directly. Instead, you want to call `setVisibility()`.
 
-This method accept a single boolean parameter:
+`setVisibility()` accepts a single boolean parameter:
 
 ```js
-// app-name/components/flash-message.js
+// app/components/flash-message.js
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
@@ -184,7 +184,7 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 To customize how the message is hidden, you can override the `hide()` method:
 
 ```js
-// app-name/components/flash-message.js
+// app/components/flash-message.js
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
@@ -201,7 +201,7 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 If you want to use CSS transitions instead of a JS library, you can use `show()` to add a class to the component:
 
 ```js
-// app-name/components/flash-message.js
+// app/components/flash-message.js
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
@@ -224,7 +224,7 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 To customize how the message is shown, you can override the `show()` method:
 
 ```js
-// app-name/components/flash-message.js
+// app/components/flash-message.js
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 

@@ -1,4 +1,4 @@
-Previous: [[Options]]
+Previous: [[Flash Message Component]]
 
 ------
 
@@ -15,10 +15,10 @@ Currently, styling is left up to you. Class names follow a [BEM-like syntax](htt
 The general format for classes is:
 
 ```scss
-.classPrefix_thing-modifier // Modifier is based on the current message type
+.className-modifier // Modifier is based on the current message type
 ```
 
-This addon comes prepackaged with styling for the layout of messages. To include the small layout stylsheet in your application, simply set the relevant option in your Brocfile:
+**This addon comes prepackaged with styling for the layout of messages**. To include the small layout stylesheet in your application, simply set the relevant option in your Brocfile:
 
 ```js
 var app = new EmberApp({
@@ -40,9 +40,6 @@ By default, the message queue will have the following class:
 ```
 
 You can change this as described in [[the flash message component docs|Flash Message Component]].
-
-
-When the queue is empty the class will rest itself to the default, `.flash_queue`.
 
 
 ## Messages
@@ -97,4 +94,4 @@ When you push a message to the queue, the class will be modified with the messag
 
 ------
 
-Previous: [[Options]]
+Previous: [[Flash Message Component]]

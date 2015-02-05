@@ -1,7 +1,7 @@
 via NPM:
 
 ```
-npm install --save-dev ember-flash-messages
+ember install:addon ember-flash-messages
 ```
 
 ------
