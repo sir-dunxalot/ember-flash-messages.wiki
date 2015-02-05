@@ -1,7 +1,8 @@
 - [[Home]]
-- [[Demo]]
+- [[Demo]]  (Coming Soon)
 - [[Documentation|Home]]
   - [[Installation]]
   - [[Usage]]
-  - [[Options]]
+  - [[Message Queue Component]]
+  - [[Flash Message Component]]
   - [[Styling]]

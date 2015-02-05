@@ -6,27 +6,29 @@ Previous: [[Options]]
 - [Introduction](#introduction)
 - [Styling the queue](#the-queue)
 - [Styling messages](#messages)
-- [The SASS](#sass)
 
 
 ## Introduction
 
-Currently, styling is left up to you. Notify's class names follow a [BEM-like syntax](http://www.smashingmagazine.com/2012/04/16/a-new-front-end-methodology-bem/) but don't worry - it's easy to understand and integrate with non-BEM stylesheets if you write CSS in a different way.
+Currently, styling is left up to you. Class names follow a [BEM-like syntax](http://www.smashingmagazine.com/2012/04/16/a-new-front-end-methodology-bem/).
 
-It goes without saying that you should probably be using SASS (or LESS).
-
-The general format for classes:
+The general format for classes is:
 
 ```scss
 .classPrefix_thing-modifier // Modifier is based on the current message type
 ```
 
-For more information about the [[classPrefix please see here|Options]]. If you change the default `classPrefix` then you must replace 'flash' with whatever value you set throughout the following examples.
+This addon comes prepackaged with styling for the layout of messages. To include the small layout stylsheet in your application, simply set the relevant option in your Brocfile:
 
-Notify is made up of two components, each with their own selectors you can hook onto:
+```js
+var app = new EmberApp({
 
-1. The queue: `{{message-queue}}`
-2. The message: `{{flash-message}}`
+  flashMessages: {
+    layout: true // Automatically adds CSS to your app
+  }
+
+});
+```
 
 
 ## The queue
@@ -34,45 +36,48 @@ Notify is made up of two components, each with their own selectors you can hook 
 By default, the message queue will have the following class:
 
 ```scss
-.flash
+.flash_queue
 ```
 
-When you push a message to the queue, the type of the current message will be appended to the queue's class as a modifier. For example:
+You can change this as described in [[the flash message component docs|Flash Message Component]].
 
-```scss
-// this.flashMessage('success', 'Congratulations!');
-.flash-success
 
-//this.flashMessage('whoops', 'Uh oh!');
-.flash-whoops
-```
-
-When the queue is empty the class will rest itself to the default, `.flash`.
-
-Note that the current message type is a *modifier* on the `.flash` class.
+When the queue is empty the class will rest itself to the default, `.flash_queue`.
 
 
 ## Messages
 
-Each message is a definition list (`<dl>`) containing the message type (`<dt>`) and message content (`<dd>`). You can checkout the [message template here](https://github.com/sir-dunxalot/ember-flash-messages/blob/master/app/templates/components/flash-message.hbs) but this is the rough structure:
+By default, each message is a definition list (`<dl>`) containing the message type (`<dt>`) and message content (`<dd>`). You can checkout the [message template here](https://github.com/sir-dunxalot/ember-flash-messages/blob/master/app/templates/components/flash-message.hbs) but this is the rough structure once a message is rendered in the DOM:
 
 ```hbs
 <dl {{bind-attr class='messageClass'}}>
 
-  <dt {{bind-attr class='typeClass'}}>
-    {{#if iconClass}}
-      <span {{bind-attr class="iconClass"}}></span>
-    {{/if}}
+  <dt class="icon_wrapper">
+    <span {{bind-attr class='iconClass'}}></span>
 
-    <span data-test="flash-type">{{type}}</span>
+    <span class="hidden">
+      {{type}}
+    </span>
   </dt>
 
-  <dd {{bind-attr class='contentClass'}}>
-    {{content}}
+  <dd class="content">
+    {{{content}}}{{!-- Allow HTML --}}
+    {{yield}}{{!-- Allow block helpers --}}
   </dd>
+
+  {{#unless message.timed}}
+    <div class="button_wrapper">
+      <button class="button">
+        <span class="icon-close"></span>
+        <span class="hidden">Close</span>
+      </button>
+    </div>
+  {{/unless}}
 
 </dl>
 ```
+
+You can view the `{{message-queue}}` [template here](https://github.com/sir-dunxalot/ember-flash-messages/blob/master/app/templates/components/message-queue.hbs).
 
 By default, each message will have the following class structure:
 
@@ -80,7 +85,7 @@ By default, each message will have the following class structure:
 .flash_message-type
 ```
 
-For example:
+When you push a message to the queue, the class will be modified with the message type. For example:
 
 ```scss
 // this.flashMessage('success', 'Congratulations!');
@@ -88,98 +93,6 @@ For example:
 
 //this.flashMessage('error', 'Uh oh!');
 .flash_message-error
-```
-
-Note that the message type is a *modifier* on the `.flash_message` class.
-
-Each message contains two main elements:
-- The type element
-- The content element
-
-
-### Type element
-
-The type element is a definition term `<dt>` that contains the message type (usually hidden) and an empty icon element you can hook onto.
-
-The type element has a **static** class (aka it doesn't change based on the current message type):
-
-```scss
-.flash_type
-```
-
-Inside this element are two `<span>` elements
-- Message type with class `.hidden`
-- Icon with class modifier: `.icon-type`
-
-You can use these selectors in your stylesheets to make your notifications user-friendly.
-
-### Content element
-
-The content element is a definition `<dd>` that contains the message content.
-
-The content element has a **static** class (aka it doesn't change based on the current message):
-
-```scss
-.flash_content
-```
-
-## SASS
-
-### Mixins
-
-You can use the following mixin to select all classes beginning with a modifier.
-
-```scss
-// styles/mixins.scss
-@mixin mod($class_begins_with) {
-  *[class*="#{$class_begins_with}-"] {
-    @content;
-  }
-}
-```
-
-Then you'll use the mixin in your stylesheets to extend the base class and, after that, add styling for each individual modifier. For example, if you want to change the background color of each message you'd do something like this:
-
-```scss
-.flash_message {
-  width: 100%;
-  background-color: white; // Default
-}
-
-@include mod(flash_message) {
-  @extend .flash_message;
-}
-
-.flash_message-success {
-  background-color: green; // Overrides default
-}
-
-.flash_message-error {
-  background-color: red; // Overrides default
-}
-```
-
-Note that `success` and `error` are *modifiers* on the `.flash_message` base class. You can use this approach with any Ember Flash Messages class containing a hyphen - the text after the hyphen is to modifier.
-
-
-### Selector Structure
-
-Given the above information, your SASS will look something like:
-
-```scss
-.flash-type {
-  .flash_message-type {
-    .flash_type { // Static class
-      .icon-type {
-
-      }
-    }
-
-    .flash_content { // Static class
-
-    }
-  }
-}
 ```
 
 ------
