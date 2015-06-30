@@ -101,8 +101,6 @@ Static messages can also be used as block components, which accept HTMLBars cont
 {{/flash-message}}
 ```
 
-When the flash message is used in block form the `content` property does not take effect.
-
 All properties sent via `flashMessage()` can be set on the component directly:
 
 ```hbs
