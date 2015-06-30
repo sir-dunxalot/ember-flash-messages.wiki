@@ -3,6 +3,7 @@
 - [[Documentation|Home]]
   - [[Installation]]
   - [[Usage]]
-  - [[Message Queue Component]]
+  - [[Ember Flash Messages Service]]
+  - [[Flash Message Queue Component]]
   - [[Flash Message Component]]
   - [[Styling]]
