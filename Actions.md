@@ -1,4 +1,6 @@
-Actions can be added to any flash message. You can pass the `action` option using `this.flashMessage()` or by setting it on the component:
+Actions can be added to any flash message. You can pass the `action` option using `this.flashMessage()` or by setting it on the component.
+
+Let's use an example action called `resolveError`:
 
 ```js
 this.flashMessage({
@@ -16,7 +18,7 @@ In either case, it is likely you will have to bubble the action to some higher c
 
 So, you have to tell it what to do. To do this, extend the service in your application:
 
-```
+```js
 // app/services/flash-message-queue-service.js
 
 import FlashMessageQueueService from 'ember-flash-messages/services/flash-message-queue';
@@ -31,3 +33,21 @@ export default FlashMessageQueueService.extend({
 
 });
 ```
+
+Now you can handle the action on the parent component or route:
+
+```js
+// app/routes/application.js
+
+export default Ember.Route.extend({
+
+  actions: {
+    resolveError(messageClicked) {
+      // Do something here
+    },
+  },
+
+});
+```
+
+**Note:** The action will receive the `FlashMessage` object of the message that was clicked.
