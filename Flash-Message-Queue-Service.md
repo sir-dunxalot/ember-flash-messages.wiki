@@ -1,5 +1,27 @@
 The service is a singleton that controls the message queue and centralizes all functionality for adding and removing messages from the queue. It also enables you to define multiple queues should the need arise.
 
+- [Injection](#injection)
+- [Properties](#properties)
+- [Methods](#methods)
+
+## Injection
+
+The `flashMessageQueue` service is injected into all routes, components, controllers, and views in your app. You can interact with the service by getting the `flashMessageQueue` property. For example:
+
+```js
+// app/routes/index.js
+
+export default Ember.Route.extend({
+
+  checkMessageExists: function() {
+    const flashMessageQueue = this.get('flashMessageQueue');
+
+    return !!flashMessageQueue.get('content').length;
+  },
+
+});
+```
+
 ## Properties
 
 ### Animation Duration
@@ -34,8 +56,45 @@ export default FlashMessageQueueService.extend({
 
 ### Content
 
-`content` is an Ember array that contains every message currently visible or waiting to be shown to the user.
+`content` is an Ember array that contains every message currently visible or waiting to be shown to the user. The messages in the array are added in chronological order.
 
 ### Current Message
 
 `currentMessage` is the timed message currently visible to the user. It will show for the length of it's duration or, if that is not specified, the default message interval.
+
+### Timed Messages
+
+`timedMessages` is an Ember array that contains every message passed with a duration. These are the messages that will automatically disappear after 'x' milliseconds.
+
+### Untimed Messages
+
+`untimedMessages` is an Ember array that contains every message passed with a duration equal to zero. These are the messages shown in the `{{flash-message-queue}}` component that require the user to click on the message to hide it.
+
+## Methods
+
+Several public methods are made available to you:
+
+### Clear
+
+The `clear()` method will immediately remove all messages from the queue. Every flash message in the queue, timed and non-timed (i.e. except static components not), will be removed from the `{{flash-message-queue}}` component.
+
+### Push Message
+
+Whilst you will usually add messages to the queue using the `this.flashMessage()` helper, the service has a `pushMessage` method that acts in the same way. The main difference is that `pushMessage()` **always** requires an object to be passed.
+
+```js
+// app/components/some-component.js
+
+export default Ember.Component.extend({
+
+  save() {
+    this.get('content').save().then(function() {
+      this.get('flashMessageQueue').pushMessage({
+        content: 'Saved!',
+        type: 'success',
+      });
+    }.bind(this);
+  }
+
+});
+```
