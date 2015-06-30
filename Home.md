@@ -4,8 +4,8 @@ Here you will find documentation for Ember Flash Messages (`ember-flash-messages
 
 1. [[Installation]]
 2. [[Usage]]
-3. [[Message Queue Component]]
-4. [[Flash Message Component]]
+3. [[{{flash-message-queue}} component|Flash Message Queue Component]]
+4. [[{{flash-message}} component|Flash Message Component]]
 5. [[Styling]]
 
 
