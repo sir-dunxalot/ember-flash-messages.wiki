@@ -1,7 +1,7 @@
 Most of the options customizable in the flash message component should be set through `flashMessage()`. However, you can also set them by setting them on static `{{flash-message}}` components or by reopening the flash message component - these values will become your defaults. Some additional options are exposed to you in the `{{flash-message}}` component:
 
 - [Properties](#properties)
-  - [Action](#class-name)
+  - [Action](#action)
   - [Class name](#class-name)
   - [Content](#content)
   - [Icon class format](#icon-class-format)
