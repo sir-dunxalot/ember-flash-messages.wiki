@@ -3,6 +3,7 @@ The service is a singleton that controls the message queue and centralizes all f
 - [Injection](#injection)
 - [Properties](#properties)
 - [Methods](#methods)
+- [Events](#events)
 
 ## Injection
 
@@ -119,3 +120,25 @@ FlashMessaage.create({
 As such, you cannot simply pass this new message to `removeMessage()` - it will not be found in the queue! Instead, you should pass either the message property of a `{{flash-message}}` component or an object found  in this services's content array.
 
 **Use with caution**
+
+------
+
+## Events
+
+### willHideQueue
+
+When the flash message queue is about to empty because all remaining messages are about to be hidden, the `willHideQueue` event will be triggered. You can listen for this event in any class the service was [injected into](#injection):
+
+```js
+// app/components/some-component.js
+
+export default Ember.Component.extend({
+
+  listenForEndOfQueue: function() {
+    this.get('flashMessageQueue').on('willHideQueue', function() {
+      console.log('All messages completed!');
+    });
+  }.on('willInsertElement'),
+
+});
+```
