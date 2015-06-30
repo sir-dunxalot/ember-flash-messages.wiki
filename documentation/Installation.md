@@ -6,6 +6,11 @@ Inside your Ember CLI project run:
 ember install ember-flash-messages
 ```
 
+Now add the flash message queue to your template. Usually this is the application template.
+
+```
+{{flash-message-queue}}
+```
 ------
 
 Next: [[Usage]]
