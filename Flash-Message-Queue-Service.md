@@ -14,7 +14,7 @@ The `flashMessageQueue` service is injected into all routes, components, control
 
 export default Ember.Route.extend({
 
-  checkMessageExists: function() {
+  checkMessageExists() {
     const flashMessageQueue = this.get('flashMessageQueue');
 
     return !!flashMessageQueue.get('content').length;
@@ -33,7 +33,7 @@ export default Ember.Route.extend({
 
 This defaults to 500ms. To change the default, extend the service in your app:
 
-```
+```js
 // app/services/flash-message-queue.js
 
 import FlashMessageQueueService from 'ember-flash-messages/services/flash-message-queue`;
