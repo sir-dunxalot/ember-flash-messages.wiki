@@ -3,7 +3,7 @@
 - [[Documentation|Home]]
   - [[Installation]]
   - [[Usage]]
-  - [[Ember Flash Messages Service]]
+  - [[Flash Messages Service]]
   - [[Flash Message Queue Component]]
   - [[Flash Message Component]]
   - [[Actions]]
