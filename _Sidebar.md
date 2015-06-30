@@ -3,7 +3,7 @@
 - [[Documentation|Home]]
   - [[Installation]]
   - [[Usage]]
-  - [[Flash Messages Service]]
+  - [[Flash Message Queue Service]]
   - [[Flash Message Queue Component]]
   - [[Flash Message Component]]
   - [[Actions]]
