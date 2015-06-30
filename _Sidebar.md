@@ -7,4 +7,4 @@
   - [[Flash Message Queue Component]]
   - [[Flash Message Component]]
   - [[Actions]]
-  - [[Styling]]
+  - [[Styling and HTML]]
