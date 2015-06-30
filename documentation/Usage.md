@@ -1,9 +1,3 @@
-Previous: [[Installation]] | Next: [[Flash Message Queue Component]]
-
-------
-
-> Please note: What follows is a walkthrough guide. You'll get a good understanding of the possibilities of this addon by reading through the short walkthrough in order.
-
 Usage is easy. Simply add the `{{flash-message-queue}}` component to your application template and you're able to start showing notifications to the user!
 
 Let's dig in in more detail...
@@ -109,6 +103,15 @@ Static messages can also be used as block components, which accept HTMLBars cont
 
 When the flash message is used in block form the `content` property does not take effect.
 
-------
+All properties sent via `flashMessage()` can be set on the component directly:
 
-Previous: [[Installation]] | Next: [[Flash Message Queue Component]]
+```hbs
+{{!-- app/templates/some-route.hbs --}}
+
+{{flash-message
+  type='success'
+  action='onMessageClick'
+  duration=2000
+  content='Congratulations! It worked'
+}}
+```
