@@ -1,8 +1,4 @@
-Previous: [[Message Queue Component]] | Next: [[Styling]]
-
-------
-
-Most of the options customizable in the flash message component will be set through `flashMessage()`. However, you can also set them by reopening the flash message component - these values will become your defaults. Some additional options are exposed to you in the `{{flash-message}}` component:
+Most of the options customizable in the flash message component should be set through `flashMessage()`. However, you can also set them by setting them on static `{{flash-message}}` components or by reopening the flash message component - these values will become your defaults. Some additional options are exposed to you in the `{{flash-message}}` component:
 
 - [Properties](#properties)
   - [Action](#class-name)
@@ -28,6 +24,7 @@ For non-static messages, you will generally set `action`, `content`, `duration`,
 {{flash-message message=messageProperties}}
 ```
 
+The object passed in as `message` should be an Ember Object.
 
 ### Action
 
@@ -55,6 +52,7 @@ export default Ember.Controller.extend({
 });
 ```
 
+See [[actions|Actions]] for more information.
 
 ### Class Name
 
@@ -70,7 +68,7 @@ export default FlashMessageComponent.extend({
 });
 ```
 
-The type is automatically prepended to the class name. For example, a message with `type: 'success'` and `className: 'alert'` will have the following class names:
+The message type is automatically prepended to the class name. For example, a message with `type: 'success'` and `className: 'alert'` will have the following class names:
 
 ```html
 <dl class=".alert .alert-success"></dl>
@@ -95,20 +93,18 @@ The `content` option accepts HTML:
 {{flash-message content='Here is a <strong>bold message!</strong>'}}
 ```
 
-If you prefer, you can use the flash message component as a block component. This also enables you to use Handlebars in your message:
+If you prefer, you can use the flash message component as a block component. This also enables you to use HTMLBars in your message:
 
 ```hbs
 {{!-- app/templates/some-route.hbs --}}
 
 {{#flash-message type='error'}}
   <div>
-    {{!-- HTML bars --}}
     <span class="icon-{{type}}"></span>
     {{#link-to 'posts.new'}}Add a new post{{/link-to}}
   </div>
 {{/flash-message}}
 ```
-
 
 ### Icon Class Format
 
@@ -122,7 +118,7 @@ You can customize the format of `iconClass` by overwriting the `iconClassFormat`
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
 export default FlashMessageComponent.extend({
-  property: 'icon icon_font_for-{{type}}' // String
+  iconClassFormat: 'icon icon-font--{{type}}' // String
 });
 ```
 
@@ -139,8 +135,6 @@ Your custom Handlebars here.
 
 You can reference the [original template file here](https://github.com/sir-dunxalot/ember-flash-messages/blob/master/app/templates/components/message-queue.hbs)
 
-
-
 ### Type
 
 To set a type for the flash message, pass a string as the `type` option:
@@ -151,19 +145,17 @@ To set a type for the flash message, pass a string as the `type` option:
 {{flash-message type='info'}}
 ```
 
-The `type` option will be used for the message and icon element class names. If can be anything you want - you're not limited by the standard success, error, warning, and info classes.
-
+The `type` option will be used for the message and icon element class names. **If can be anything you want** - you're not limited by the standard success, error, warning, and info classes.
 
 ## Animation
 
 The `{{flash-message}}` component has three methods for handling the hiding and showing of messages: `hide()`, `show()`, and `setVisibility()`.
 
-
 ### Set Visibility
 
 If you're adding custom functionality to the `{{flash-message}}` component you **do not** want to call the `hide()` and `show()` method directly. Instead, you want to call `setVisibility()`.
 
-`setVisibility()` accepts a single boolean parameter:
+`setVisibility()` accepts a single boolean parameter: `true` to show the message and `false` to hide it.
 
 ```js
 // app/components/flash-message.js
@@ -178,6 +170,7 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 });
 ```
 
+This also triggers a `.visibility` class you can use for CSS animations. `.visibility` will be added after the component has rendered so you can animate its 'arrival' and it will be removed at a specified point before the component is removed from the DOM, as specified by the `animationDuration` property of the [[Flash Messages Service]].
 
 ### Hide
 
@@ -198,7 +191,7 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 });
 ```
 
-If you want to use CSS transitions instead of a JS library, you can use `show()` to add a class to the component:
+If you want to use CSS transitions instead of a JS library, you can use `show()` to remove a class from the component (remember `.visible` is automatically added):
 
 ```js
 // app/components/flash-message.js
@@ -216,8 +209,7 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 });
 ```
 
-> Warning: You should not call `hide()` directly from a method in the component. Instead, call `this.setVisibility(false);`.
-
+> Warning: Remember, you should not call `hide()` directly from a method in the component. Instead, call `this.setVisibility(false);`.
 
 ### Show
 
@@ -228,7 +220,7 @@ To customize how the message is shown, you can override the `show()` method:
 
 import FlashMessageComponent from 'ember-flash-messages/components/flash-message';
 
-  hide: function() {
+  show: function() {
     if (!Modernizr.csstransitions) {
       this.$().velocity('slideDown', {
         display: 'table',
@@ -241,11 +233,6 @@ import FlashMessageComponent from 'ember-flash-messages/components/flash-message
 });
 ```
 
-If you want to use CSS transitions instead of a JS library, you can use `show()` to add a class to the component, as shown above in [hide()](#hide).
+If you want to use CSS transitions instead of a JS library, you can use `show()` to add a class to the component, as shown above in [hide()](#hide). Again, remember that the `.visible` class is automatically added and removed for you.
 
-> Warning: You should not call `show()` directly from a method in the component. Instead, call `this.setVisibility(true);`.
-
-
-------
-
-Previous: [[Message Queue Component]] | Next: [[Styling]]
+> Warning: Remember, you should not call `show()` directly from a method in the component. Instead, call `this.setVisibility(true);`.
