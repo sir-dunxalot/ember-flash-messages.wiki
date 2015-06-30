@@ -49,7 +49,7 @@ this.flashMessage({
 
 `content` and `type` are always required. `duration` is an optional argument specifying how long the message should be shown for. `action` is an optional argument specifying an action that should be sent when the message is clicked. For more information about sending actions, please see the [[actions|Actions]] documentation.
 
-The default duration (a.k.a. the interval) is set on the service. See [[the service|Flash Message Service]] for more information about changing default options.
+The default duration (a.k.a. the interval) is set on the service. See [[the service|Flash Message Queue Service]] for more information about changing default options.
 
 If there are no messages in the queue, the queue will automatically display your message. If there are one or more messages already in the queue, the queue will display each method in turn - first in, first out.
 
