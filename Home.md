@@ -13,31 +13,17 @@ Here you will find documentation for Ember Flash Messages (`ember-flash-messages
 
 If you have any issues or feature requests, please [open an issue](https://github.com/sir-dunxalot/ember-flash-messages/issues/new) or submit a PR.
 
-
 ## Development
 
-```shell
+```sh
 git clone https://github.com/sir-dunxalot/ember-flash-messages.git
 cd ember-flash-messages
 ember install
 ember s
 ```
 
-The test suite can be ran as follows:
+Tests can be run with `ember test` or by navigating to the `/tests` route.
 
-```shell
-ember test
-```
-
-### Working on wiki documentation:
+## Working on the Wiki Documentation:
 
 You can edit any of these pages directly on Github - it's a wiki!
-
-Alternatively, if you want to work on the documentation locally you can clone the repo as above then run:
-
-```shell
-cd docs
-git submodule update --init --recursive # Updates submodule
-```
-
-You can open a PR to the documentation, as usual. Please note it is technically a seperate git repo.
