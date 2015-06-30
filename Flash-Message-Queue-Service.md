@@ -22,6 +22,8 @@ export default Ember.Route.extend({
 });
 ```
 
+------
+
 ## Properties
 
 ### Animation Duration
@@ -70,6 +72,8 @@ export default FlashMessageQueueService.extend({
 
 `untimedMessages` is an Ember array that contains every message passed with a duration equal to zero. These are the messages shown in the `{{flash-message-queue}}` component that require the user to click on the message to hide it.
 
+------
+
 ## Methods
 
 Several public methods are made available to you:
@@ -98,3 +102,20 @@ export default Ember.Component.extend({
 
 });
 ```
+
+### Remove Message
+
+Use `removeMessage()` with caution. It expects a `FlashMessage` object to be passed - not just an option with the message properties set correctly.
+
+When a message is added to the queue, the options passed are set on an extension of an Ember object found at `ember-flash-messages/models/flash-message`. Messages are created like:
+
+```
+FlashMessaage.create({
+  content: 'Congratulations!',
+  type: 'congratulations',
+});
+```
+
+As such, you cannot simply pass this new message to `removeMessage()` - it will not be found in the queue! Instead, you should pass either the message property of a `{{flash-message}}` component or an object found  in this services's content array.
+
+**Use with caution**
