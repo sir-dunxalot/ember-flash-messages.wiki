@@ -6,4 +6,5 @@
   - [[Ember Flash Messages Service]]
   - [[Flash Message Queue Component]]
   - [[Flash Message Component]]
+  - [[Actions]]
   - [[Styling]]
