@@ -134,7 +134,7 @@ When the flash message queue is about to empty because all remaining messages ar
 
 export default Ember.Component.extend({
 
-  listenForEndOfQueue: function() {
+  listenForEndOfQueue() {
     this.get('flashMessageQueue').on('willHideQueue', function() {
       console.log('All messages completed!');
     });
