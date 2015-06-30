@@ -1,4 +1,3 @@
-- [[Home]]
 - [[Demo]]  (Coming Soon)
 - [[Documentation|Home]]
   - [[Installation]]
