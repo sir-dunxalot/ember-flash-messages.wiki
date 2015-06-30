@@ -47,7 +47,7 @@ export default FlashMessageQueueService.extend({
 
 `interval` is the default duration to show timed messages for. This defaults to 3000ms. To change the default, extend the service in your app:
 
-```
+```js
 // app/services/flash-message-queue.js
 
 import FlashMessageQueueService from 'ember-flash-messages/services/flash-message-queue`;
@@ -110,7 +110,7 @@ Use `removeMessage()` with caution. It expects a `FlashMessage` object to be pas
 
 When a message is added to the queue, the options passed are set on an extension of an Ember object found at `ember-flash-messages/models/flash-message`. Messages are created like:
 
-```
+```js
 FlashMessaage.create({
   content: 'Congratulations!',
   type: 'congratulations',
